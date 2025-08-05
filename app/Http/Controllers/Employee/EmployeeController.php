@@ -33,7 +33,7 @@ class EmployeeController extends Controller
         $data = [
             'employee' => Employee::findOrFail($employee_id),
             'departments' => Department::all(),
-            'desgs' => ['Manajer', 'Asistent Manajer', 'Projek Manajer', 'Staff']
+            'desgs' => ['admin', 'karyawan']
         ];
         Gate::authorize('employee-profile-access', intval($employee_id));
         return view('employee.profile-edit')->with($data);

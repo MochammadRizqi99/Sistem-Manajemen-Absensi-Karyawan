@@ -8,7 +8,7 @@
             <div class="col-lg-6 col-md-8 mx-auto">
                 <div class="card card-primary">
                     <div class="card-header">
-                        <h5 class="text-center mt-2">Register Admin</h5>
+                        <h5 class="text-center mt-2">Register Admin {{ $brandName }}</h5>
                     </div>
                     @include('messages.alerts')
                    <form action="{{ route('register.store') }}" method="POST" enctype="multipart/form-data">
@@ -78,10 +78,8 @@
                                         <label for="">Jabatan</label>
                                         <select name="desg" class="form-control">
                                             <option hidden disabled selected value> -- Pilih Opsi -- </option>
-                                                <option value="Manajer">Manajer
-                                                </option><option value="Asisten Manajer">Asisten Manajer
-                                                </option><option value="Kepala Divisi">Kepala Divisi
-                                                </option><option value="Staff">Staff
+                                                <option value="admin">Admin
+                                                </option><option value="karyawan">Karyawan
                                                 </option>
                                         </select>
                                     </div>

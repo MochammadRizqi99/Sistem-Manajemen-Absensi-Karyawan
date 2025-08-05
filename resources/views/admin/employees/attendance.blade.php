@@ -91,17 +91,19 @@
                                         <td>
                                             Terekam sejak {{ Carbon\Carbon::parse($employee->attendanceToday->created_at)->format('H:i:s') }} dari {{ $employee->attendanceToday->entry_location}} dengan alamat IP {{ $employee->attendanceToday->entry_ip}}
                                         </td>
-                                        @if($employee->attendanceToday->time<=9 && $employee->attendanceToday->time>=7)
+                                        @if($employee->attendanceToday->time>=6 && $employee->attendanceToday->time<=7)
                                             <td><h6 class="text-center"><span class="badge badge-pill badge-success">Hadir Tepat Waktu</span></h6></td>
-                                        @elseif ($employee->attendanceToday->time>9 && $employee->attendanceToday->time<=17)
+                                        @elseif ($employee->attendanceToday->time>7 && $employee->attendanceToday->time<=17)
                                             <td><h6 class="text-center"><span class="badge badge-pill badge-warning">Hadir Terlambat</span></h6></td>
                                         @else
-                                           ?><td><h6 class="text-center"><span class="badge badge-pill badge-danger">Absensi Tidak Valid</span></h6></td>
+                                           <td><h6 class="text-center"><span class="badge badge-pill badge-danger">Absensi Tidak Valid</span></h6></td>
                                         @endif
 
-                                        @if(!empty($employee->attendanceToday->exit_location))
+                                        @if(!empty($employee->attendanceToday))
                                             <td>
-                                                Terekam sejak {{ Carbon\Carbon::parse($employee->attendanceToday->updated_at)->format('H:i:s') }} dari {{ $employee->attendanceToday->exit_location}} dengan alamat IP {{ $employee->attendanceToday->exit_ip}}
+                                                <!-- Terekam sejak {{ Carbon\Carbon::parse($employee->attendanceToday->updated_at)->format('H:i:s') }} dari {{ $employee->attendanceToday->exit_location}} dengan alamat IP {{ $employee->attendanceToday->exit_ip}} -->
+                                            Terekam sejak {{ Carbon\Carbon::parse($employee->attendanceToday->updated_at)->format('H:i:s') }} dari {{ $employee->attendanceToday->entry_location}} dengan alamat IP {{ $employee->attendanceToday->entry_ip}}
+
                                             </td>
                                         @else
                                             <td>
@@ -110,9 +112,9 @@
                                         @endif
                                     @else
                                         <td><h6 class="text-center"><span class="badge badge-pill badge-danger">Belum Ada Riwayat</span></h6></td>
+                                        <!-- <td><h6 class="text-center"><span class="badge badge-pill badge-danger">Belum Ada Riwayat</span></h6></td>
                                         <td><h6 class="text-center"><span class="badge badge-pill badge-danger">Belum Ada Riwayat</span></h6></td>
-                                        <td><h6 class="text-center"><span class="badge badge-pill badge-danger">Belum Ada Riwayat</span></h6></td>
-                                        <td><h6 class="text-center"><span class="badge badge-pill badge-danger">Belum Ada Riwayat</span></h6></td>
+                                        <td><h6 class="text-center"><span class="badge badge-pill badge-danger">Belum Ada Riwayat</span></h6></td> -->
                                     @endif
                                     <td>{{ $employee->attendanceToday->entry_location ?? '-' }}</td>
                                     <td>{{ $employee->desg }}</td>

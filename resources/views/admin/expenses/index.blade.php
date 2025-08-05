@@ -62,7 +62,7 @@
                                     @foreach ($expenses as $index => $expense)
                                     <tr>
                                         <td>{{ $index + 1 }}</td>
-                                        <td>{{ Carbon\Carbon::parse($expense->created_at)->format('d-m-Y') }}</td>
+                                        <td>{{ Carbon\Carbon::parse($expense->created_at)->format('Y-m-d') }}</td>
                                         <td>{{ $expense->reason }}</td>
                                         <td>
                                             <h5>
@@ -111,7 +111,7 @@
                                         <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-body text-center">
-                                                    <img src="/storage/receipts/{{ $expenses->get($i-1)->receipt }}" class="img-fluid" alt="Receipt Image" style="width: auto; height:100%">
+                                                    <img src="{{ asset('storage/' . $expenses->get($i-1)->receipt) }}" class="img-fluid" alt="Receipt Image" style="width: auto; height:100%">
                                                 </div>
                                             </div>
                                         </div>

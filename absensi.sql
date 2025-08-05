@@ -16,7 +16,7 @@
 
 
 -- Dumping database structure for absensi
-CREATE DATABASE IF NOT EXISTS `absensi` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+CREATE DATABASE IF NOT EXISTS `absensi` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 USE `absensi`;
 
 -- Dumping structure for table absensi.attendances
@@ -138,7 +138,7 @@ CREATE TABLE IF NOT EXISTS `failed_jobs` (
 -- Dumping structure for table absensi.general_settings
 CREATE TABLE IF NOT EXISTS `general_settings` (
   `id` int DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Dumping data for table absensi.general_settings: ~0 rows (approximately)
 

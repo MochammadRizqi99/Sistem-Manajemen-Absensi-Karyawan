@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Employee;
 
 use App\Expense;
 use App\Employee;
+use Carbon\Carbon;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
@@ -24,25 +25,93 @@ class ExpenseController extends Controller
         return view('employee.expenses.index')->with($data);
     }
 
-    public function create () {
-        $departemen = DB::table('departments')->where('id',Employee::find(Auth::user()->employee->id)->department_id)->get();
-        $absen = DB::table('attendances')->where('employee_id',Auth::user()->employee->id)->get();
-        $out = date('H',strtotime($absen[0]->updated_at));
-        if($out > date('H',strtotime($departemen[0]->overtime_start)) && $out <= date('H',strtotime($departemen[0]->overtime_end))) {
-            $jumlah_jam_lembur = $out - date('H',strtotime($departemen[0]->overtime_start));
-            $upah_lembur = $departemen[0]->overtime_cost*$jumlah_jam_lembur;
-        } else {
-            $upah_lembur = "Jam Lembur adalah lewat dari ".$departemen[0]->overtime_start."";
-        }
-        $data = [
-            'employee' => Auth::user()->employee,
-            'jam_absen_out' => $out,
-            'jumlah_jam_lembur' => $jumlah_jam_lembur ?? 0,
-            'overtime_cost' => $departemen[0]->overtime_cost,
-            'upah_lembur' => $upah_lembur
-        ];
-        return view('employee.expenses.create')->with($data);
+    // public function create () {
+    //     $departemen = DB::table('departments')->where('id',Employee::find(Auth::user()->employee->id)->department_id)->get();
+    //     $absen = DB::table('attendances')->where('employee_id',Auth::user()->employee->id)->get();
+    //     $out = date('H:i',strtotime($absen[0]->updated_at));
+
+    //     if($out > date('H:i',strtotime($departemen[0]->overtime_start)) && $out <= date('H:i',strtotime($departemen[0]->overtime_end))) {
+    //         $jumlah_jam_lembur = $out - date('H:i',strtotime($departemen[0]->overtime_start));
+    //         $upah_lembur = $departemen[0]->overtime_cost*$jumlah_jam_lembur;
+    //         $amount_valid = $upah_lembur;
+    //     } else {
+    //         $jumlah_jam_lembur = 0;
+    //         $upah_lembur = "Jam Lembur adalah lewat dari ".$departemen[0]->overtime_start;
+    //         $amount_valid = 0; // ini biar tetap numerik dan lolos validasi
+    //     }
+
+    //     $data = [
+    //         'employee' => Auth::user()->employee,
+    //         'jam_absen_out' => $out,
+    //         'jumlah_jam_lembur' => $jumlah_jam_lembur ?? 0,
+    //         'overtime_cost' => $departemen[0]->overtime_cost,
+    //         'upah_lembur' => $upah_lembur,
+    //         'amount_valid' => $amount_valid
+    //     ];
+    //     return view('employee.expenses.create')->with($data);
+    // }
+
+    
+    public function create()
+{
+    $employee = Auth::user()->employee;
+
+    $departemen = DB::table('departments')
+        ->where('id', Employee::find($employee->id)->department_id)
+        ->first();
+
+    $absen = DB::table('attendances')
+        ->where('employee_id', $employee->id)
+        ->latest()
+        ->first();
+
+    $out = Carbon::parse($absen->updated_at);
+
+    // Buat waktu mulai dan akhir lembur di hari yang sama dengan waktu absen keluar
+    $tanggal = $out->toDateString(); // contoh: 2025-07-24
+    $overtime_start = Carbon::parse($tanggal . ' ' . $departemen->overtime_start);
+    $overtime_end = Carbon::parse($tanggal . ' ' . $departemen->overtime_end);
+
+    // Jika overtime_end lebih awal dari overtime_start (misal jam 00:00), tambahkan 1 hari
+    if ($overtime_end->lt($overtime_start)) {
+        $overtime_end->addDay();
     }
+
+    // Cek apakah jam keluar berada dalam rentang lembur
+    $is_between = $out->between($overtime_start, $overtime_end);
+    
+    if ($is_between) {
+        $jumlah_jam_lembur = $overtime_start->diffInMinutes($out) / 60; // hasil dalam jam desimal
+        $upah_lembur = $departemen->overtime_cost * $jumlah_jam_lembur;
+        $amount_valid = $upah_lembur;
+    } else {
+        $jumlah_jam_lembur = 0;
+        $upah_lembur = "Jam Lembur adalah setelah " . $departemen->overtime_start;
+        $amount_valid = 0;
+    }
+
+    // Optional debugging:
+    // dd([
+    //     'out' => $out,
+    //     'overtime_start' => $overtime_start,
+    //     'overtime_end' => $overtime_end,
+    //     'jumlah_jam_lembur' => $jumlah_jam_lembur,
+    //     'is_between' => $is_between
+    // ]);
+
+    $data = [
+        'employee' => $employee,
+        'jam_absen_out' => $out->format('H:i'),
+        'jumlah_jam_lembur' => $jumlah_jam_lembur,
+        'overtime_cost' => $departemen->overtime_cost,
+        'upah_lembur' => $upah_lembur,
+        'amount_valid' => $amount_valid
+    ];
+
+    return view('employee.expenses.create')->with($data);
+}
+
+
 
     public function store(Request $request, $employee_id) {
         $data = [
@@ -52,8 +121,10 @@ class ExpenseController extends Controller
             'reason' => 'required',
             'description' => 'required',
             'amount' => 'required | numeric',
-            'receipt' => 'image | nullable'
+            'receipt' => '|image|mimes:jpg,jpeg,png'
         ]);
+
+        $filename_store = null;
 
         // Photo upload
         if ($request->hasFile('receipt')) {
@@ -71,7 +142,10 @@ class ExpenseController extends Controller
             $image = $request->file('receipt');
             $image_resize = Image::make($image->getRealPath());              
             $image_resize->resize(300, 300);
-            $image_resize->save(public_path(DIRECTORY_SEPARATOR.'storage'.DIRECTORY_SEPARATOR.'receipts'.DIRECTORY_SEPARATOR.$filename_store));
+            $image_resize->save(public_path(DIRECTORY_SEPARATOR.'storage/expenses_photos/'.DIRECTORY_SEPARATOR.$filename_store));
+            // simpan ke database:
+            $model->receipt = $filename_store;
+
         }
         Expense::create([
             'employee_id' => $employee_id,

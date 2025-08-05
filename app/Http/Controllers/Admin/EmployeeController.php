@@ -27,7 +27,7 @@ class EmployeeController extends Controller
     public function create() {
         $data = [
             'departments' => Department::all(),
-            'desgs' => ['Manajer', 'Asisten Manajer', 'Kepala Divisi', 'Staff']
+            'desgs' => ['admin', 'karyawan']
         ];
         return view('admin.employees.create')->with($data);
     }
@@ -37,8 +37,10 @@ class EmployeeController extends Controller
             'first_name' => 'required',
             'last_name' => 'required',
             'sex' => 'required',
+            'dob' => 'required|date_format:d-m-Y',
+            'join_date' => 'required|date_format:d-m-Y',
             'desg' => 'required',
-            'department_id' => 'required',
+            'department_id' => 'required|exists:departments,id',
             'salary' => 'required|numeric',
             'email' => 'required|email',
             'photo' => 'image|nullable',
@@ -56,8 +58,8 @@ class EmployeeController extends Controller
             'first_name' => $request->first_name, 
             'last_name' => $request->last_name,
             'sex' => $request->sex, 
-            'dob' => $request->dob, 
-            'join_date' => $request->join_date,
+            'dob' => Carbon::createFromFormat('d-m-Y', $request->dob)->format('Y-m-d'), 
+            'join_date' => Carbon::createFromFormat('d-m-Y', $request->join_date)->format('Y-m-d'),
             'desg' => $request->desg, 
             'department_id' => $request->department_id, 
             'salary' => $request->salary, 

@@ -116,5 +116,34 @@
                 <p>Daftar Hari Libur</p>
             </a>
         </li>
+        {{-- <li class="nav-item">
+            <a
+                href="{{ route('admin.brand.edit') }}"
+                class="nav-link"
+            >
+                <i class="far fa-circle nav-icon"></i>
+                <p>Setting</p>
+            </a>
+        </li> --}}
+    </ul>
+</li><li class="nav-item has-treeview">
+    <a href="#" class="nav-link">
+        <i class="nav-icon fa fa-calendar-minus-o"></i>
+        <p>
+            Setting
+            <i class="fas fa-angle-left right"></i>
+            <span class="badge badge-info right">1</span>
+        </p>
+    </a>
+    <ul class="nav nav-treeview">
+        <li class="nav-item">
+            <a
+                href="{{ route('admin.brand.edit') }}"
+                class="nav-link"
+            >
+                <i class="far fa-circle nav-icon"></i>
+                <p>Edit Brand</p>
+            </a>
+        </li>
     </ul>
 </li>

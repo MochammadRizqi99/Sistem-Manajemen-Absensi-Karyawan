@@ -73,7 +73,7 @@
                                 <div class="form-group">
                                     <label for="">Estimasi Total Upah Lembur</label>
                                     <input disabled type="text" name="amount2" value="{{ $upah_lembur }}" class="form-control">
-                                    <input type="text" name="amount" value="{{ $upah_lembur }}" style="display: none;">
+                                    <input type="text" name="amount" value="{{ $amount_valid }}" style="display: none;">
                                     @error('amount')
                                     <div class="text-danger">
                                         {{ $message }}

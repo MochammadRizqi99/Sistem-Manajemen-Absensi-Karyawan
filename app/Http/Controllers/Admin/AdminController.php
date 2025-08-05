@@ -12,6 +12,7 @@ use Intervention\Image\ImageManagerStatic as Image;
 use App\Employee;
 use App\Department;
 use App\User;
+use Carbon\Carbon;
 
 class AdminController extends Controller
 {
@@ -46,7 +47,7 @@ class AdminController extends Controller
         $data = [
             'admin' => Employee::findOrFail($admin_id),
             'departments' => Department::all(),
-            'desgs' => ['Manajer', 'Asistent Manajer', 'Projek Manajer', 'Staff']
+            'desgs' => ['admin', 'karyawan']
         ];
         Gate::authorize('admin-profile-access', intval($admin_id));
         return view('admin.profile-edit')->with($data);
@@ -64,9 +65,9 @@ class AdminController extends Controller
         $user_admin->name = ''.$request->first_name.' '.$request->last_name.'';
         $admin->first_name = $request->first_name;
         $admin->last_name = $request->last_name;
-        $admin->dob = $request->dob;
+        $admin->dob = Carbon::parse($request->dob)->format('Y-m-d');
         $admin->sex = $request->gender;
-        $admin->join_date = $request->join_date;
+        $admin->join_date = Carbon::parse($request->join_date)->format('Y-m-d');
         $admin->desg = $request->desg;
         $admin->department_id = $request->department_id;
         if ($request->hasFile('photo')) {

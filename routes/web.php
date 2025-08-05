@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\BrandSettingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,6 +33,8 @@ Route::namespace('Admin')->prefix('admin')->name('admin.')->middleware(['auth','
     Route::put('/profile/{admin_id}', 'AdminController@profile_update')->name('profile-update');
     Route::get('/reset-password', 'AdminController@reset_password')->name('reset-password');
     Route::put('/update-password', 'AdminController@update_password')->name('update-password');
+    Route::get('/brand', [BrandSettingController::class, 'edit'])->name('brand.edit');
+    Route::post('/brand', [BrandSettingController::class, 'update'])->name('brand-update');
 
     // Routes for employees //
     Route::get('/employees/list-employees', 'EmployeeController@index')->name('employees.index');

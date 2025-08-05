@@ -65,11 +65,11 @@ class AttendanceController extends Controller
         $attendance = new Attendance([
             'employee_id' => $employee_id,
             'entry_ip' => $request->ip(),
-            'time' => date('h'),
+            'time' => date('H'),
             'entry_location' => $request->entry_location ?? 'Geo Tag Expired'
         ]);
         $attendance->save();
-        if(date('h')<=9) {
+        if(date('H')<=9) {
          $request->session()->flash('success', 'Absensi Anda berhasil direkam sistem');
          } else {
             $request->session()->flash('success', ' Absensi Anda berhasil direkam sistem dengan catatan keterlambatan');

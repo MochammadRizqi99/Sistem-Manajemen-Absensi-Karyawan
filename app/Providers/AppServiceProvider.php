@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use App\BrandSetting;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,8 +22,15 @@ class AppServiceProvider extends ServiceProvider
      *
      * @return void
      */
-    public function boot()
-    {
-        //
-    }
+    public function boot(): void
+{
+    view()->composer('*', function ($view) {
+        $brand = BrandSetting::first();
+        $view->with('brandName', $brand ? $brand->brand_name : 'Website Absensi');
+    });
+}
+    // public function boot()
+    // {
+    //     //
+    // }
 }

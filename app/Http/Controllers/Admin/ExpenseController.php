@@ -24,10 +24,19 @@ class ExpenseController extends Controller
     public function setting_index() {
         $departments = Department::all();
         $departments =$departments->map(function($department, $key) {
-            $employee = Employee::find($department->id);
-            $employee->department = Department::find($employee->department_id)->name;
-            $employee->overtime_cost = Department::find($employee->department_id)->overtime_cost;
-            $department->employee = $employee;
+            // $employee = Employee::find($department->id);
+            $employee = Employee::where('department_id', $department->id)->first();
+            // $employee->department = Department::find($employee->department_id)->name;
+            // $employee->overtime_cost = Department::find($employee->department_id)->overtime_cost;
+            // $department->employee = $employee;
+            // Hindari error null
+        if ($employee) {
+            $employee->department = $department->name;
+            $employee->overtime_cost = $department->overtime_cost;
+        }
+
+        // Tambahkan employee (atau null) ke object department
+        $department->employee = $employee;
             return $department;
         });
         return view('admin.expenses.setting_index')->with('departments', $departments);

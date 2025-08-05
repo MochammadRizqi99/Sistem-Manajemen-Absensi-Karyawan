@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use App\Employee;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -30,7 +31,7 @@ class AuthServiceProvider extends ServiceProvider
         });
         // Gate for employee
         Gate::define('employee-access', function($user){
-            return $user->hasRole('employee');
+            return $user->hasRole('karyawan');
         });
 
         Gate::define('employee-expenses-access', 'App\Policies\ExpensePolicy@expense_access');

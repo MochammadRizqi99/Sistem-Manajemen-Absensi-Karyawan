@@ -4,7 +4,8 @@
         <meta charset="utf-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="csrf-token" content="{{ Session::token() }}"> 
-        <title>Web Absensi | Dashboard</title>
+        <title>{{ $brandName }}</title>
+        {{-- <title>Web Absensi | Dashboard</title> --}}
         {{-- favicon --}}
         <link rel="icon" href="/img/partner.png">
         <!-- Tell the browser to be responsive to screen width -->
@@ -88,8 +89,8 @@
                 </div>
                 <footer class="main-footer">
                     <strong
-                        >Copyright &copy; @php echo date('Y') @endphp
-                        <a href="http://jemari-edu.web.id">Jemari Edu</a></strong
+                        >Copyright &copy; @php echo date('Y') @endphp {{ $brandName }}
+                        </strong
                     >
                     <div class="float-right d-none d-sm-inline-block">
                         <b>Versi</b> 1.0.0
@@ -98,6 +99,9 @@
                 <!-- Control Sidebar -->
                 <aside class="control-sidebar control-sidebar-dark">
                     <!-- Control sidebar content goes here -->
+                    <a href="/" class="brand-link">
+                    <span class="brand-text font-weight-light">{{ $brandName }}</span>
+                    </a>
                 </aside>
                 <!-- /.control-sidebar -->
             </div>

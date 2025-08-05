@@ -26,8 +26,8 @@ class UsersTableSeeder extends Seeder
         DB::table('attendances')->truncate();
 
         $admin = User::create([
-            'name' => 'Firyanul Rizky',
-            'email' => 'firyan2903@gmail.com',
+            'name' => 'Mochammad Rizqi Fitri Fanani',
+            'email' => 'mochrizqi15@gmail.com',
             'password' => Hash::make('123')
         ]);
         $admin = User::create([
@@ -82,8 +82,8 @@ class UsersTableSeeder extends Seeder
             'password' => Hash::make('petugas123')
         ]);
 
-        $dob = new DateTime('1999-03-29');
-        $join = new DateTime('2021-09-15');
+        $dob = new DateTime;
+        $join = new DateTime;
         $admin = Employee::create([
             'user_id' => 1,
             'first_name' => 'Firyanul',
